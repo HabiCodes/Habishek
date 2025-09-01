@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habishek — iOS & Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ========= Base / Tokens ========= */
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,0.06);
+      --panel-2: rgba(255,255,255,0.04);
+      --text: #eaf2ff;
+      --muted: #a8b3c7;
+      --brand: #7cf7ff;  /* cyan */
+      --brand-2: #be7bff; /* purple */
+      --accent: #00ffd5; /* mint */
+      --ring: 0 0 0 8px rgba(124,247,255,0.18);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 18px;
+    }
+    [data-theme="light"]{
+      --bg:#f6f8ff;
+      --panel: rgba(10,12,30,0.06);
+      --panel-2: rgba(10,12,30,0.04);
+      --text:#0b1020;
+      --muted:#4b5568;
+      --brand:#0dbfd6;
+      --brand-2:#7b3fe4;
+      --accent:#0bbf9a;
+      --shadow: 0 10px 30px rgba(20, 24, 60, 0.12);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background: radial-gradient(1200px 800px at 10% -10%, #1a1240 0%, transparent 60%),
+                  radial-gradient(900px 700px at 120% 10%, #003a4a 0%, transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    /* animated glow blobs */
+    .blob, .blob2{
+      position:fixed; pointer-events:none; inset:auto auto 10% -10%;
+      width:520px; height:520px; filter:blur(60px); opacity:.28; z-index:-1;
+      background: radial-gradient(circle at 30% 30%, var(--brand), transparent 55%),
+                  radial-gradient(circle at 70% 70%, var(--brand-2), transparent 55%);
+      animation: floaty 18s ease-in-out infinite;
+    }
+    .blob2{ left:auto; right:-10%; bottom:auto; top:10%; transform:scale(1.2); animation-duration:22s; }
+    @keyframes floaty{ 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(-30px)} }
+
+    /* layout */
+    .wrap{max-width:1040px; margin-inline:auto; padding:0 20px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(12px);
+      background: linear-gradient(180deg, rgba(12,16,36,.7), rgba(12,16,36,.35));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px}
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand-2), var(--accent), var(--brand));
+      box-shadow:0 0 0 3px rgba(255,255,255,.06), var(--shadow);
+    }
+    .nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-weight:600}
+    .nav a:hover{color:var(--text)}
+    .toggle{
+      border:1px solid rgba(255,255,255,.12); background:var(--panel);
+      color:var(--text); padding:8px 12px; border-radius:12px; cursor:pointer;
+    }
+
+    /* hero */
+    .hero{padding:80px 0 40px}
+    .hero-grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center}
+    .title{font-size: clamp(28px, 4vw, 52px); line-height:1.1; font-weight:800; letter-spacing:.2px}
+    .title .gradient{
+      background: linear-gradient(90deg, var(--brand), var(--brand-2) 50%, var(--accent));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .sub{color:var(--muted); font-size: clamp(14px, 1.6vw, 18px); margin-top:12px}
+    .cta{margin-top:20px; display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      padding:12px 16px; border-radius:14px; font-weight:700; text-decoration:none;
+      background:linear-gradient(180deg, var(--brand), var(--brand-2));
+      color:#0a0a0a; border:none; box-shadow:var(--shadow); display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn.ghost{background:var(--panel); color:var(--text); border:1px solid rgba(255,255,255,.12)}
+    .btn:hover{transform:translateY(-2px); transition:.25s}
+
+    .card{
+      background:linear-gradient(180deg, var(--panel), var(--panel-2));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .pfp{
+      aspect-ratio:1/1; width:210px; border-radius:26px; margin:0 auto;
+      background:
+        radial-gradient(100% 120% at 0% 0%, rgba(255,255,255,.08), transparent 70%),
+        url('habishek.jpg') center/cover no-repeat;
+      border: 2px solid rgba(255,255,255,.16);
+      position:relative;
+    }
+    .pfp::after{
+      content:"";
+      position:absolute; inset:-8px; border-radius:30px;
+      background: conic-gradient(from 120deg, transparent 0 25%, rgba(124,247,255,.6) 30% 40%, transparent 45% 70%, rgba(190,123,255,.45) 75% 85%, transparent);
+      filter:blur(14px); z-index:-1;
+    }
+
+    /* AI Tagline / Typewriter */
+    .ai-tagline { margin-top:14px; font-style:italic; text-align:center; max-width:260px; color:var(--muted) }
+    .typewriter-cursor { display:inline-block; width:10px; margin-left:6px; vertical-align:middle; animation:blink 1s steps(2,start) infinite; background:var(--brand); height:12px; border-radius:2px; }
+    @keyframes blink { 50% { opacity:0 } }
+
+    /* sections */
+    section{padding:40px 0}
+    .section-title{font-size:26px; font-weight:800; margin-bottom:18px}
+    .muted{color:var(--muted)}
+    .grid{display:grid; gap:18px}
+    .g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .g-2,.g-3{grid-template-columns:1fr} }
+
+    /* chips, meters, badges */
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:var(--panel); border:1px solid rgba(255,255,255,.1); margin:6px 6px 0 0; font-weight:600}
+    .meter{height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,.12)}
+    .meter > span{display:block; height:100%; background:linear-gradient(90deg, var(--brand), var(--brand-2)); width:0; transition:width 1s ease}
+
+    /* project card */
+    .proj{padding:18px}
+    .proj h3{margin:6px 0 8px; font-size:18px}
+    .pill{font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:var(--panel); margin-right:6px}
+
+    /* timeline */
+    .timeline{position:relative; padding-left:20px}
+    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(var(--brand),var(--brand-2)); border-radius:2px}
+    .t-item{position:relative; margin-left:14px; padding:10px 12px 10px 14px; border-radius:14px; background:var(--panel); border:1px solid rgba(255,255,255,.1); margin-bottom:12px}
+    .t-item::before{content:""; position:absolute; left:-16px; top:16px; width:10px; height:10px; background:linear-gradient(var(--brand),var(--brand-2)); border-radius:50%; box-shadow:0 0 0 4px rgba(124,247,255,.15)}
+
+    /* contact */
+    .field{display:grid; gap:8px}
+    input, textarea{
+      background:var(--panel); border:1px solid rgba(255,255,255,.14);
+      color:var(--text); padding:12px 14px; border-radius:12px; outline:none;
+    }
+    input:focus, textarea:focus{ box-shadow: var(--ring); border-color: var(--brand) }
+    textarea{min-height:120px; resize:vertical}
+
+    /* footer */
+    footer{padding:30px 0 60px; color:var(--muted); text-align:center}
+
+    /* scroll-reveal */
+    .reveal{opacity:0; transform:translateY(14px); transition: all .7s cubic-bezier(.2,.7,.2,1)}
+    .reveal.show{opacity:1; transform:none}
+  </style>
+</head>
+<body>
+  <div class="blob"></div>
+  <div class="blob2"></div>
+
+  <!-- ====== NAV ====== -->
+  <div class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>Habishek</div>
+      </div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button class="toggle" id="themeBtn" aria-label="Toggle theme">🌙 / ☀️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== HERO ====== -->
+  <header class="hero wrap reveal">
+    <div class="hero-grid">
+      <div>
+        <h1 class="title">
+          Hi, I’m <span class="gradient">Habishek</span> 👋
+        </h1>
+        <p class="sub">
+          <strong>Swift iOS Developer</strong> with full-stack skills (Backend & Frontend).
+          I love building smooth, production-ready apps, researching internet tech,
+          and exploring cybersecurity. Currently a <strong>2nd-year AI & DS student</strong>.
+        </p>
+        <div class="cta">
+          <a class="btn" href="#projects">🚀 View Projects</a>
+          <a class="btn ghost" href="mailto:Habishekiosdevloper@gmail.com">📧 Email Me</a>
+          <a class="btn ghost" href="#" title="Add your resume.pdf later">⬇️ Download CV</a>
+        </div>
+        <p class="muted" style="margin-top:10px">Actively exploring: SwiftUI, UIKit, Firebase, Auth (Google Sign-In), Whisper, REST APIs.</p>
+        <div style="margin-top:14px">
+          <span class="pill">#iOS</span>
+          <span class="pill">#Swift</span>
+          <span class="pill">#FullStack</span>
+          <span class="pill">#Cybersecurity</span>
+          <span class="pill">#AI</span>
+        </div>
+      </div>
+      <div class="card" style="padding:22px; display:grid; place-items:center">
+        <div class="pfp" aria-label="Profile Photo"></div>
+
+        <!-- AI-powered animated tagline (replaces the old placeholder text) -->
+        <div id="aiTagline" class="ai-tagline" aria-live="polite" aria-atomic="true"></div>
+
+        <div style="margin-top:10px; display:flex; gap:10px">
+          <a class="btn ghost" href="#" title="TODO: add GitHub link">GitHub</a>
+          <a class="btn ghost" href="#" title="TODO: add LinkedIn link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about" class="wrap reveal">
+    <div class="card" style="padding:22px">
+      <h2 class="section-title">About Me</h2>
+      <p class="muted">
+        I love to create amazing applications and I’m deeply interested in research about the Internet.
+        In my free time I learn cybersecurity and build practical tools. My goal is to craft
+        Apple-quality experiences with clean architecture, performance, and delightful UI.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====== SKILLS ====== -->
+  <section id="skills" class="wrap reveal">
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="grid g-3">
+      <div class="card" style="padding:18px">
+        <div class="chip">📱 Mobile · iOS (Swift, SwiftUI, UIKit)</div>
+        <div class="meter" style="margin-top:10px"><span style="width:90%"></span></div>
+        <p class="muted" style="margin-top:10px">Google Sign-In · Firebase Auth/Firestore · Media sharing · Offline support</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <div class="chip">🧠 AI & Whisper</div>
+        <div class="meter" style="margin-top:10px"><span style="width:75%"></span></div>
+        <p class="muted" style="margin-top:10px">Offline transcription with Whisper, on-device pipelines & API integrations</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <div class="chip">🌐 Backend / APIs</div>
+        <div class="meter" style="margin-top:10px"><span style="width:70%"></span></div>
+        <p class="muted" style="margin-top:10px">REST APIs · Firebase · Authentication · Realtime data · Storage</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <div class="chip">🐍 Python</div>
+        <div class="meter" style="margin-top:10px"><span style="width:80%"></span></div>
+        <p class="muted" style="margin-top:10px">Scripting · Data handling · CLI utilities · automation</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <div class="chip">⚙️ C++</div>
+        <div class="meter" style="margin-top:10px"><span style="width:65%"></span></div>
+        <p class="muted" style="margin-top:10px">Core programming, performance-oriented thinking, problem solving</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <div class="chip">🎨 Frontend</div>
+        <div class="meter" style="margin-top:10px"><span style="width:72%"></span></div>
+        <p class="muted" style="margin-top:10px">Clean UI, responsive layouts, accessibility, animation finesse</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS ====== -->
+  <section id="projects" class="wrap reveal">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="grid g-2">
+      <!-- Project 1 -->
+      <article class="card proj reveal">
+        <div class="pill">iOS · Swift · Firebase</div>
+        <h3>Chat & Media Sharing App</h3>
+        <p class="muted">
+          Real-time chat with image sharing, Firebase Auth (Google Sign-In), Firestore for messages,
+          and Storage for media. Built with SwiftUI/UIKit and clean MVVM.
+        </p>
+        <div style="display:flex; gap:10px; margin-top:10px">
+          <a class="btn ghost" href="#" title="Add your GitHub repo">GitHub</a>
+          <a class="btn ghost" href="#" title="Add demo video/App Store later">Demo</a>
+        </div>
+      </article>
+      <!-- Project 2 -->
+      <article class="card proj reveal">
+        <div class="pill">iOS · Whisper · Offline</div>
+        <h3>Offline Transcriber (Whisper)</h3>
+        <p class="muted">
+          A fully offline transcription app using Whisper pipelines. Records audio, transcribes on-device,
+          exports text, and works without internet—privacy-first.
+        </p>
+        <div style="display:flex; gap:10px; margin-top:10px">
+          <a class="btn ghost" href="#" title="Add your GitHub repo">GitHub</a>
+          <a class="btn ghost" href="#" title="Add demo video later">Demo</a>
+        </div>
+      </article>
+      <!-- Project 3 -->
+      <article class="card proj reveal">
+        <div class="pill">iOS · REST APIs</div>
+        <h3>API Integrations Showcase</h3>
+        <p class="muted">
+          A collection of Swift samples that integrate popular REST endpoints (auth, pagination, caching),
+          including graceful offline handling and retries.
+        </p>
+        <div style="display:flex; gap:10px; margin-top:10px">
+          <a class="btn ghost" href="#" title="Add your GitHub repo">GitHub</a>
+          <a class="btn ghost" href="#" title="Add demo video later">Demo</a>
+        </div>
+      </article>
+      <!-- Project 4 -->
+      <article class="card proj reveal">
+        <div class="pill">Web · Portfolio</div>
+        <h3>This Portfolio</h3>
+        <p class="muted">
+          Hand-crafted HTML+CSS site with animations, glassmorphism, scroll-reveal, and a11y.
+          Designed for 2025 standards with dark/light themes.
+        </p>
+        <div style="display:flex; gap:10px; margin-top:10px">
+          <a class="btn ghost" href="#" title="Add GitHub later">Source</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== EXPERIENCE / HIGHLIGHTS ====== -->
+  <section class="wrap reveal">
+    <h2 class="section-title">Highlights</h2>
+    <div class="timeline">
+      <div class="t-item"><strong>Built production-like iOS chat</strong> with media sharing and Firebase Auth (Google Sign-In).</div>
+      <div class="t-item"><strong>Shipped offline transcriber</strong> using Whisper; privacy-first design & exportable results.</div>
+      <div class="t-item"><strong>Integrated multiple REST APIs</strong> in Swift with caching, retries, and graceful failures.</div>
+      <div class="t-item">Rapid prototyping mindset, strong debugging, and performance focus for smooth UX.</div>
+    </div>
+  </section>
+
+  <!-- ====== EDUCATION ====== -->
+  <section id="education" class="wrap reveal">
+    <div class="card" style="padding:22px">
+      <h2 class="section-title">Education</h2>
+      <p><strong>B.sc — Artificial Intelligence & Data Science</strong> (2nd Year)</p>
+      <p class="muted">Relevant: Data Structures, Algorithms, ML/AI basics, Probability & Stats, DBMS, Operating Systems.</p>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" class="wrap reveal">
+    <div class="grid g-2">
+      <div class="card" style="padding:22px">
+        <h2 class="section-title">Contact</h2>
+        <p class="muted">I’m open to internships, freelance, and collaborations.</p>
+        <p><strong>Email:</strong> <a href="mailto:Habishekiosdevloper@gmail.com" style="color:var(--brand)">Habishekiosdevloper@gmail.com</a></p>
+        <p><strong>GitHub:</strong> <a href="#" style="color:var(--brand)">Add later</a> · <strong>LinkedIn:</strong> <a href="#" style="color:var(--brand)">Add later</a></p>
+      </div>
+      <div class="card" style="padding:22px">
+        <h2 class="section-title">Quick Message</h2>
+        <form action="https://formspree.io/f/xbldemo" method="POST">
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" placeholder="John Appleseed" required>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label for="email">Your Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label for="msg">Message</label>
+            <textarea id="msg" name="message" placeholder="Tell me about your idea..." required></textarea>
+          </div>
+          <button class="btn" type="submit" style="margin-top:12px">Send Message</button>
+          <p class="muted" style="margin-top:8px">Note: Update this to your own Formspree endpoint or backend later.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    © <span id="year"></span> Habishek — Crafted with Swift energy ⚡
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle with localStorage
+    const root = document.documentElement;
+    const key = 'theme';
+    const saved = localStorage.getItem(key);
+    if(saved){ root.setAttribute('data-theme', saved); }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? '' : 'light';
+      if(next) root.setAttribute('data-theme', next); else root.removeAttribute('data-theme');
+      localStorage.setItem(key, next);
+    });
+
+    // Scroll-reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Animate meters on view
+    const meters = document.querySelectorAll('.meter > span');
+    const io2 = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const styleAttr = e.target.getAttribute('style') || '';
+          const match = styleAttr.match(/width:\s*([0-9]+%)/);
+          if(match){ e.target.style.width = match[1]; }
+          io2.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.6});
+    meters.forEach(m=>io2.observe(m));
+
+    // AI-inspired typewriter tagline (accessible)
+    (function(){
+      const aiSkills = [
+        "🚀 Building seamless iOS experiences with Swift & SwiftUI",
+        "🤖 Exploring AI & Whisper for real-world apps",
+        "🔐 Passionate about cybersecurity & privacy-first design",
+        "🌐 Crafting full-stack apps with clean architecture",
+        "⚡ Turning ideas into production-ready projects"
+      ];
+      const aiEl = document.getElementById('aiTagline');
+      let idx = 0, charIdx = 0, deleting = false;
+      const TYPING_SPEED = 60;   // ms per char
+      const DELETING_SPEED = 36; // ms per char when deleting
+      const PAUSE_AFTER = 1400;  // ms to pause after fully typed
+
+      function update() {
+        const full = aiSkills[idx];
+        if(!deleting){
+          charIdx++;
+          if(charIdx > full.length) charIdx = full.length;
+        } else {
+          charIdx--;
+          if(charIdx < 0) charIdx = 0;
+        }
+
+        const visible = full.slice(0, charIdx);
+        aiEl.innerHTML = `<span>${visible}</span><span class="typewriter-cursor" aria-hidden="true"></span>`;
+
+        if(!deleting && charIdx === full.length){
+          // pause then start deleting
+          setTimeout(()=>{ deleting = true; update(); }, PAUSE_AFTER);
+          return;
+        } else if(deleting && charIdx === 0){
+          deleting = false;
+          idx = (idx + 1) % aiSkills.length;
+        }
+
+        const delay = deleting ? DELETING_SPEED : TYPING_SPEED;
+        setTimeout(update, delay);
+      }
+
+      // start with a small initial delay so page elements render nicely
+      setTimeout(update, 600);
+    })();
+  </script>
+</body>
+</html>
