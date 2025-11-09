@@ -4,8 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Habishek — iOS & Full-Stack Developer</title>
+
+  <!-- Basic meta -->
+  <meta name="description" content="Habishek — Swift iOS developer. I ship SwiftUI apps, backend integrations, and AI/Whisper prototypes. Available for freelance, internships, and collaborations.">
+  <meta name="theme-color" content="#0b1020">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Habishek — iOS & Full-Stack Developer">
+  <meta property="og:description" content="I build smooth, production-ready iOS apps using Swift & SwiftUI. Available for freelance and collaborations.">
+  <meta property="og:image" content="/habishek.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Preconnect / Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+  <!-- Preload main hero image for LCP -->
+  <link rel="preload" href="/habishek.jpg" as="image">
+
   <style>
     /* ========= Base / Tokens ========= */
     :root {
@@ -43,6 +61,14 @@
       color:var(--text);
       line-height:1.6;
       overflow-x:hidden;
+    }
+
+    /* skip link for keyboard users */
+    .skip-link{
+      position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow:hidden;
+    }
+    .skip-link:focus{
+      left: 12px; top: 12px; width:auto; height:auto; padding:8px 12px; background:var(--panel); color:var(--text); border-radius:8px; z-index:9999;
     }
 
     /* animated glow blobs */
@@ -103,13 +129,13 @@
       box-shadow: var(--shadow);
     }
     .pfp{
-      aspect-ratio:1/1; width:210px; border-radius:26px; margin:0 auto;
-      background:
-        radial-gradient(100% 120% at 0% 0%, rgba(255,255,255,.08), transparent 70%),
-        url('habishek.jpg') center/cover no-repeat;
+      aspect-ratio:1/1; width:210px; border-radius:26px; margin:0 auto; overflow:hidden; display:block;
       border: 2px solid rgba(255,255,255,.16);
-      position:relative;
+      position:relative; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+      display:grid; place-items:center;
     }
+    .pfp img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:26px; }
+
     .pfp::after{
       content:"";
       position:absolute; inset:-8px; border-radius:30px;
@@ -134,7 +160,7 @@
     /* chips, meters, badges */
     .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:var(--panel); border:1px solid rgba(255,255,255,.1); margin:6px 6px 0 0; font-weight:600}
     .meter{height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,.12)}
-    .meter > span{display:block; height:100%; background:linear-gradient(90deg, var(--brand), var(--brand-2)); width:0; transition:width 1s ease}
+    .meter > span{display:block; height:100%; background:linear-gradient(90deg, var(--brand),var(--brand-2)); width:0; transition:width 1s ease}
 
     /* project card */
     .proj{padding:18px}
@@ -165,229 +191,256 @@
   </style>
 </head>
 <body>
-  <div class="blob"></div>
-  <div class="blob2"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="blob" aria-hidden="true"></div>
+  <div class="blob2" aria-hidden="true"></div>
 
   <!-- ====== NAV ====== -->
   <div class="nav">
     <div class="wrap nav-inner">
-      <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
+      <div class="brand" aria-hidden="true">
+        <div class="logo"></div>
         <div>Habishek</div>
       </div>
-      <div>
+      <nav aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
         <button class="toggle" id="themeBtn" aria-label="Toggle theme">🌙 / ☀️</button>
-      </div>
+      </nav>
     </div>
   </div>
 
   <!-- ====== HERO ====== -->
-  <header class="hero wrap reveal">
-    <div class="hero-grid">
-      <div>
-        <h1 class="title">
-          Hi, I’m <span class="gradient">Habishek</span> 👋
-        </h1>
-        <p class="sub">
-          <strong>Swift iOS Developer</strong> with full-stack skills (Backend & Frontend).
-          I love building smooth, production-ready apps, researching internet tech,
-          and exploring cybersecurity. Currently a <strong>2nd-year AI & DS student</strong>.
-        </p>
-        <div class="cta">
-          <a class="btn" href="#projects">🚀 View Projects</a>
-          <a class="btn ghost" href="mailto:Habishekiosdevloper@gmail.com">📧 Email Me</a>
-          <a class="btn ghost" href="#" title="Add your resume.pdf later">⬇️ Download CV</a>
+  <main id="main">
+    <header class="hero wrap reveal">
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">
+            Hi, I’m <span class="gradient">Habishek</span> 👋
+          </h1>
+          <p class="sub">
+            <strong>Swift iOS Developer</strong> with full-stack skills (Backend & Frontend).
+            I build smooth, production-ready apps, explore AI & Whisper integrations,
+            and study security-focused design. Currently a <strong>2nd-year AI & DS student</strong>.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#projects">🚀 View Projects</a>
+            <a class="btn ghost" href="mailto:Habishekiosdevloper@gmail.com">📧 Email Me</a>
+            <a class="btn ghost" href="#" title="Add your resume.pdf later">⬇️ Download CV</a>
+          </div>
+          <p class="muted" style="margin-top:10px">Actively exploring: SwiftUI, UIKit, Firebase, Google Sign-In, Whisper, REST APIs.</p>
+          <div style="margin-top:14px">
+            <span class="pill">#iOS</span>
+            <span class="pill">#Swift</span>
+            <span class="pill">#FullStack</span>
+            <span class="pill">#Cybersecurity</span>
+            <span class="pill">#AI</span>
+          </div>
         </div>
-        <p class="muted" style="margin-top:10px">Actively exploring: SwiftUI, UIKit, Firebase, Auth (Google Sign-In), Whisper, REST APIs.</p>
-        <div style="margin-top:14px">
-          <span class="pill">#iOS</span>
-          <span class="pill">#Swift</span>
-          <span class="pill">#FullStack</span>
-          <span class="pill">#Cybersecurity</span>
-          <span class="pill">#AI</span>
+
+        <div class="card" style="padding:22px; display:grid; place-items:center">
+          <!-- Accessible profile photo -->
+          <div class="pfp" role="img" aria-label="Profile photo of Habishek">
+            <img src="/habishek.jpg" alt="Habishek — iOS developer" loading="eager">
+          </div>
+
+          <!-- AI-powered animated tagline (replaces the old placeholder text) -->
+          <div id="aiTagline" class="ai-tagline" aria-live="polite" aria-atomic="true"></div>
+
+          <div style="margin-top:10px; display:flex; gap:10px">
+            <a class="btn ghost" href="https://github.com/HabiCodes" target="_blank" rel="noopener noreferrer" title="GitHub">GitHub</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/habishek-b-703109371" target="_blank" rel="noopener noreferrer" title="LinkedIn">LinkedIn</a>
+          </div>
         </div>
       </div>
-      <div class="card" style="padding:22px; display:grid; place-items:center">
-        <div class="pfp" aria-label="Profile Photo"></div>
+    </header>
 
-        <!-- AI-powered animated tagline (replaces the old placeholder text) -->
-        <div id="aiTagline" class="ai-tagline" aria-live="polite" aria-atomic="true"></div>
-
-        <div style="margin-top:10px; display:flex; gap:10px">
-          <a class="btn ghost" href="#" title="TODO: add GitHub link">GitHub</a>
-          <a class="btn ghost" href="#" title="TODO: add LinkedIn link">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ====== ABOUT ====== -->
-  <section id="about" class="wrap reveal">
-    <div class="card" style="padding:22px">
-      <h2 class="section-title">About Me</h2>
-      <p class="muted">
-        I love to create amazing applications and I’m deeply interested in research about the Internet.
-        In my free time I learn cybersecurity and build practical tools. My goal is to craft
-        Apple-quality experiences with clean architecture, performance, and delightful UI.
-      </p>
-    </div>
-  </section>
-
-  <!-- ====== SKILLS ====== -->
-  <section id="skills" class="wrap reveal">
-    <h2 class="section-title">Skills & Technologies</h2>
-    <div class="grid g-3">
-      <div class="card" style="padding:18px">
-        <div class="chip">📱 Mobile · iOS (Swift, SwiftUI, UIKit)</div>
-        <div class="meter" style="margin-top:10px"><span style="width:90%"></span></div>
-        <p class="muted" style="margin-top:10px">Google Sign-In · Firebase Auth/Firestore · Media sharing · Offline support</p>
-      </div>
-      <div class="card" style="padding:18px">
-        <div class="chip">🧠 AI & Whisper</div>
-        <div class="meter" style="margin-top:10px"><span style="width:75%"></span></div>
-        <p class="muted" style="margin-top:10px">Offline transcription with Whisper, on-device pipelines & API integrations</p>
-      </div>
-      <div class="card" style="padding:18px">
-        <div class="chip">🌐 Backend / APIs</div>
-        <div class="meter" style="margin-top:10px"><span style="width:70%"></span></div>
-        <p class="muted" style="margin-top:10px">REST APIs · Firebase · Authentication · Realtime data · Storage</p>
-      </div>
-      <div class="card" style="padding:18px">
-        <div class="chip">🐍 Python</div>
-        <div class="meter" style="margin-top:10px"><span style="width:80%"></span></div>
-        <p class="muted" style="margin-top:10px">Scripting · Data handling · CLI utilities · automation</p>
-      </div>
-      <div class="card" style="padding:18px">
-        <div class="chip">⚙️ C++</div>
-        <div class="meter" style="margin-top:10px"><span style="width:65%"></span></div>
-        <p class="muted" style="margin-top:10px">Core programming, performance-oriented thinking, problem solving</p>
-      </div>
-      <div class="card" style="padding:18px">
-        <div class="chip">🎨 Frontend</div>
-        <div class="meter" style="margin-top:10px"><span style="width:72%"></span></div>
-        <p class="muted" style="margin-top:10px">Clean UI, responsive layouts, accessibility, animation finesse</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== PROJECTS ====== -->
-  <section id="projects" class="wrap reveal">
-    <h2 class="section-title">Featured Projects</h2>
-    <div class="grid g-2">
-      <!-- Project 1 -->
-      <article class="card proj reveal">
-        <div class="pill">iOS · Swift · Firebase</div>
-        <h3>Chat & Media Sharing App</h3>
-        <p class="muted">
-          Real-time chat with image sharing, Firebase Auth (Google Sign-In), Firestore for messages,
-          and Storage for media. Built with SwiftUI/UIKit and clean MVVM.
-        </p>
-        <div style="display:flex; gap:10px; margin-top:10px">
-          <a class="btn ghost" href="#" title="Add your GitHub repo">GitHub</a>
-          <a class="btn ghost" href="#" title="Add demo video/App Store later">Demo</a>
-        </div>
-      </article>
-      <!-- Project 2 -->
-      <article class="card proj reveal">
-        <div class="pill">iOS · Whisper · Offline</div>
-        <h3>Offline Transcriber (Whisper)</h3>
-        <p class="muted">
-          A fully offline transcription app using Whisper pipelines. Records audio, transcribes on-device,
-          exports text, and works without internet—privacy-first.
-        </p>
-        <div style="display:flex; gap:10px; margin-top:10px">
-          <a class="btn ghost" href="#" title="Add your GitHub repo">GitHub</a>
-          <a class="btn ghost" href="#" title="Add demo video later">Demo</a>
-        </div>
-      </article>
-      <!-- Project 3 -->
-      <article class="card proj reveal">
-        <div class="pill">iOS · REST APIs</div>
-        <h3>API Integrations Showcase</h3>
-        <p class="muted">
-          A collection of Swift samples that integrate popular REST endpoints (auth, pagination, caching),
-          including graceful offline handling and retries.
-        </p>
-        <div style="display:flex; gap:10px; margin-top:10px">
-          <a class="btn ghost" href="#" title="Add your GitHub repo">GitHub</a>
-          <a class="btn ghost" href="#" title="Add demo video later">Demo</a>
-        </div>
-      </article>
-      <!-- Project 4 -->
-      <article class="card proj reveal">
-        <div class="pill">Web · Portfolio</div>
-        <h3>This Portfolio</h3>
-        <p class="muted">
-          Hand-crafted HTML+CSS site with animations, glassmorphism, scroll-reveal, and a11y.
-          Designed for 2025 standards with dark/light themes.
-        </p>
-        <div style="display:flex; gap:10px; margin-top:10px">
-          <a class="btn ghost" href="#" title="Add GitHub later">Source</a>
-          <a class="btn ghost" href="#contact">Contact</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ====== EXPERIENCE / HIGHLIGHTS ====== -->
-  <section class="wrap reveal">
-    <h2 class="section-title">Highlights</h2>
-    <div class="timeline">
-      <div class="t-item"><strong>Built production-like iOS chat</strong> with media sharing and Firebase Auth (Google Sign-In).</div>
-      <div class="t-item"><strong>Shipped offline transcriber</strong> using Whisper; privacy-first design & exportable results.</div>
-      <div class="t-item"><strong>Integrated multiple REST APIs</strong> in Swift with caching, retries, and graceful failures.</div>
-      <div class="t-item">Rapid prototyping mindset, strong debugging, and performance focus for smooth UX.</div>
-    </div>
-  </section>
-
-  <!-- ====== EDUCATION ====== -->
-  <section id="education" class="wrap reveal">
-    <div class="card" style="padding:22px">
-      <h2 class="section-title">Education</h2>
-      <p><strong>B.sc — Artificial Intelligence & Data Science</strong> (2nd Year)</p>
-      <p class="muted">Relevant: Data Structures, Algorithms, ML/AI basics, Probability & Stats, DBMS, Operating Systems.</p>
-    </div>
-  </section>
-
-  <!-- ====== CONTACT ====== -->
-  <section id="contact" class="wrap reveal">
-    <div class="grid g-2">
+    <!-- ====== ABOUT ====== -->
+    <section id="about" class="wrap reveal">
       <div class="card" style="padding:22px">
-        <h2 class="section-title">Contact</h2>
-        <p class="muted">I’m open to internships, freelance, and collaborations.</p>
-        <p><strong>Email:</strong> <a href="mailto:Habishekiosdevloper@gmail.com" style="color:var(--brand)">Habishekiosdevloper@gmail.com</a></p>
-        <p><strong>GitHub:</strong> <a href="#" style="color:var(--brand)">Add later</a> · <strong>LinkedIn:</strong> <a href="#" style="color:var(--brand)">Add later</a></p>
+        <h2 class="section-title">About Me</h2>
+        <p class="muted">
+          I love to create amazing applications and I’m deeply curious about internet tech.
+          I build apps with clean architecture, performance and thoughtful UI. I also explore
+          AI/Whisper for practical on-device features and practice secure, privacy-first design.
+        </p>
       </div>
-      <div class="card" style="padding:22px">
-        <h2 class="section-title">Quick Message</h2>
-        <form action="https://formspree.io/f/xbldemo" method="POST">
-          <div class="field">
-            <label for="name">Your Name</label>
-            <input id="name" name="name" placeholder="John Appleseed" required>
-          </div>
-          <div class="field" style="margin-top:10px">
-            <label for="email">Your Email</label>
-            <input id="email" name="email" type="email" placeholder="you@example.com" required>
-          </div>
-          <div class="field" style="margin-top:10px">
-            <label for="msg">Message</label>
-            <textarea id="msg" name="message" placeholder="Tell me about your idea..." required></textarea>
-          </div>
-          <button class="btn" type="submit" style="margin-top:12px">Send Message</button>
-          <p class="muted" style="margin-top:8px">Note: Update this to your own Formspree endpoint or backend later.</p>
-        </form>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="wrap">
-    © <span id="year"></span> Habishek — Crafted with Swift energy ⚡
-  </footer>
+    <!-- ====== SKILLS ====== -->
+    <section id="skills" class="wrap reveal">
+      <h2 class="section-title">Skills & Technologies</h2>
+      <div class="grid g-3">
+        <div class="card" style="padding:18px">
+          <div class="chip">📱 Mobile · iOS (Swift, SwiftUI, UIKit)</div>
+          <div class="meter" style="margin-top:10px"><span style="width:90%"></span></div>
+          <p class="muted" style="margin-top:10px">Google Sign-In · Firebase Auth/Firestore · Media sharing · Offline support</p>
+        </div>
+        <div class="card" style="padding:18px">
+          <div class="chip">🧠 AI & Whisper</div>
+          <div class="meter" style="margin-top:10px"><span style="width:75%"></span></div>
+          <p class="muted" style="margin-top:10px">Offline transcription, on-device pipelines & API integrations</p>
+        </div>
+        <div class="card" style="padding:18px">
+          <div class="chip">🌐 Backend / APIs</div>
+          <div class="meter" style="margin-top:10px"><span style="width:70%"></span></div>
+          <p class="muted" style="margin-top:10px">REST APIs · Firebase · Authentication · Realtime data · Storage</p>
+        </div>
+        <div class="card" style="padding:18px">
+          <div class="chip">🐍 Python</div>
+          <div class="meter" style="margin-top:10px"><span style="width:80%"></span></div>
+          <p class="muted" style="margin-top:10px">Scripting · Data handling · CLI utilities · automation</p>
+        </div>
+        <div class="card" style="padding:18px">
+          <div class="chip">⚙️ C++</div>
+          <div class="meter" style="margin-top:10px"><span style="width:65%"></span></div>
+          <p class="muted" style="margin-top:10px">Core programming, performance-oriented thinking, problem solving</p>
+        </div>
+        <div class="card" style="padding:18px">
+          <div class="chip">🎨 Frontend</div>
+          <div class="meter" style="margin-top:10px"><span style="width:72%"></span></div>
+          <p class="muted" style="margin-top:10px">Clean UI, responsive layouts, accessibility, animation finesse</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PROJECTS ====== -->
+    <section id="projects" class="wrap reveal">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="grid g-2">
+        <!-- Project 1 -->
+        <article class="card proj reveal">
+          <div class="pill">iOS · Swift · Firebase</div>
+          <h3>Chat & Media Sharing App</h3>
+          <p class="muted">
+            Real-time chat with image sharing, Firebase Auth (Google Sign-In), Firestore for messages,
+            and Storage for media. Built with SwiftUI/UIKit and clean MVVM.
+          </p>
+          <div style="display:flex; gap:10px; margin-top:10px">
+            <a class="btn ghost" href="https://github.com/HabiCodes" target="_blank" rel="noopener noreferrer" title="GitHub repo">GitHub</a>
+            <a class="btn ghost" href="#" title="Demo" target="_blank" rel="noopener noreferrer">Demo</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card proj reveal">
+          <div class="pill">iOS · Whisper · Offline</div>
+          <h3>Offline Transcriber (Whisper)</h3>
+          <p class="muted">
+            Fully offline transcription using Whisper pipelines. Records audio, transcribes on-device,
+            exports text, and preserves privacy—designed for reliability without internet.
+          </p>
+          <div style="display:flex; gap:10px; margin-top:10px">
+            <a class="btn ghost" href="https://github.com/HabiCodes" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn ghost" href="#" target="_blank" rel="noopener noreferrer">Demo</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card proj reveal">
+          <div class="pill">iOS · REST APIs</div>
+          <h3>API Integrations Showcase</h3>
+          <p class="muted">
+            A set of Swift examples integrating popular REST endpoints (auth, pagination, caching),
+            with graceful offline handling and retry logic for production stability.
+          </p>
+          <div style="display:flex; gap:10px; margin-top:10px">
+            <a class="btn ghost" href="https://github.com/HabiCodes" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn ghost" href="#" target="_blank" rel="noopener noreferrer">Demo</a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="card proj reveal">
+          <div class="pill">Web · Portfolio</div>
+          <h3>This Portfolio</h3>
+          <p class="muted">
+            Hand-crafted HTML+CSS site with animations, glassmorphism, scroll-reveal, and a11y.
+            Designed for 2025 standards with dark/light themes.
+          </p>
+          <div style="display:flex; gap:10px; margin-top:10px">
+            <a class="btn ghost" href="#" title="Source" target="_blank" rel="noopener noreferrer">Source</a>
+            <a class="btn ghost" href="#contact">Contact</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== EXPERIENCE / HIGHLIGHTS ====== -->
+    <section class="wrap reveal">
+      <h2 class="section-title">Highlights</h2>
+      <div class="timeline">
+        <div class="t-item"><strong>Built production-like iOS chat</strong> with media sharing and Firebase Auth (Google Sign-In).</div>
+        <div class="t-item"><strong>Shipped offline transcriber</strong> using Whisper; privacy-first design & exportable results.</div>
+        <div class="t-item"><strong>Integrated multiple REST APIs</strong> in Swift with caching, retries, and graceful failures.</div>
+        <div class="t-item">Rapid prototyping mindset, strong debugging, and performance focus for smooth UX.</div>
+      </div>
+    </section>
+
+    <!-- ====== EDUCATION ====== -->
+    <section id="education" class="wrap reveal">
+      <div class="card" style="padding:22px">
+        <h2 class="section-title">Education</h2>
+        <p><strong>B.sc — Artificial Intelligence & Data Science</strong> (2nd Year)</p>
+        <p class="muted">Relevant: Data Structures, Algorithms, ML/AI basics, Probability & Stats, DBMS, Operating Systems.</p>
+      </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section id="contact" class="wrap reveal">
+      <div class="grid g-2">
+        <div class="card" style="padding:22px">
+          <h2 class="section-title">Contact</h2>
+          <p class="muted">I’m open to internships, freelance, and collaborations.</p>
+          <p><strong>Email:</strong> <a href="mailto:Habishekiosdevloper@gmail.com" style="color:var(--brand)">Habishekiosdevloper@gmail.com</a></p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/HabiCodes" target="_blank" rel="noopener noreferrer" style="color:var(--brand)">github.com/HabiCodes</a> · <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/habishek-b-703109371" target="_blank" rel="noopener noreferrer" style="color:var(--brand)">linkedin.com/in/habishek-b-703109371</a></p>
+        </div>
+
+        <div class="card" style="padding:22px">
+          <h2 class="section-title">Quick Message</h2>
+          <form id="contactForm" action="https://formspree.io/f/xbldemo" method="POST">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" placeholder="John Appleseed" required>
+            </div>
+            <div class="field" style="margin-top:10px">
+              <label for="email">Your Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field" style="margin-top:10px">
+              <label for="msg">Message</label>
+              <textarea id="msg" name="message" placeholder="Tell me about your idea..." required></textarea>
+            </div>
+            <button class="btn" id="sendBtn" type="submit" style="margin-top:12px">Send Message</button>
+            <p class="muted" style="margin-top:8px">Note: Update this to your own Formspree endpoint or backend later.</p>
+            <div id="contactStatus" style="margin-top:8px;color:var(--muted);display:none">Sending…</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      © <span id="year"></span> Habishek — Crafted with Swift energy ⚡
+    </footer>
+  </main>
+
+  <!-- JSON-LD Person Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Person",
+    "name": "Habishek",
+    "jobTitle": "iOS Developer",
+    "url": "https://yourdomain.com",
+    "sameAs": [
+      "https://github.com/HabiCodes",
+      "https://www.linkedin.com/in/habishek-b-703109371"
+    ]
+  }
+  </script>
 
   <script>
     // Year
@@ -467,10 +520,18 @@
         setTimeout(update, delay);
       }
 
-      // start with a small initial delay so page elements render nicely
       setTimeout(update, 600);
     })();
+
+    // Small UX: show "Sending..." while the contact form submits
+    const contactForm = document.getElementById('contactForm');
+    const sendBtn = document.getElementById('sendBtn');
+    const statusEl = document.getElementById('contactStatus');
+    contactForm.addEventListener('submit', function() {
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sending...';
+      statusEl.style.display = 'block';
+    });
   </script>
 </body>
 </html>
-
